@@ -1,15 +1,20 @@
-$clr-dark: #0C2447;
+$clr-dark: #0c2447;
 $clr-white: #ffffff;
 $clr-pri-dark: #B31C23;
 $clr-pri-light: #FF5B62;
 
 $font-size-900: 6.4rem;
 $font-size-700: 3.2rem;
+$font-size-600: 2rem;
 $font-size-400: 1.6rem;
 
 $card-pri-width : 28.7rem;
 $card-pri-height : 40rem;
 
+$card-sec-width : 19.1rem;
+$card-sec-height : 19.1rem;
+
+$radi: 3rem;
 $gap-pri: 3rem;
 $gap-sec: 1.9rem;
 
@@ -18,6 +23,7 @@ $primary-font-family: "Lato", sans-serif;
 $secondary-font-family: "Lavishly Yours", cursive;
 
 @mixin fontSelection($font: $primary-font-family, $weight: 400, $fs: $font-size-400) {
+
     //900, 700, 400, 
     &-font-#{"" + $weight} {
         font-family: $font;
@@ -43,9 +49,11 @@ html {
 body {
     width: min(100% - 4rem, 100rem);
     margin-inline: auto;
+    color: $clr-dark;
 }
 
-img {
+img,
+p {
     width: 100%;
 }
 
@@ -61,6 +69,26 @@ img {
     @include fontSelection($primary-font-family, 400, $font-size-400);
 }
 
+.header {
+    @include fontSelection($primary-font-family, 900, $font-size-700);
+}
+
+.price {
+    @include fontSelection($primary-font-family, 700, $font-size-600);
+}
+
+.header {
+    @include fontSelection($primary-font-family, 700, $font-size-600);
+}
+
+.clr-pri-dark {
+    color: $clr-pri-dark;
+}
+
+.clr-pri-light {
+    color: $clr-pri-light;
+}
+
 .even-columns {
     display: flex;
     flex-direction: row;
@@ -70,22 +98,87 @@ img {
 }
 
 .card {
-    width: $card-pri-width;
-    height: $card-pri-height;
-    position: relative;
+    border-radius: $radi;
+    overflow: hidden;
+    $parent: &;
 
-    &__cta {
-        position: absolute;
-        right: 4rem;
-        bottom: 9rem;
+    &[data-type="product"] {
+        width: $card-pri-width;
+        height: $card-pri-height;
+
+        position: relative;
+        box-shadow: 0 4px 8px rgba(12, 36, 71, 0.2);
+
+        #{$parent}__content {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: end;
+            background-color: $clr-white;
+            padding: 2rem 1rem;
+        }
+
+        #{$parent}__cta {
+            position: absolute;
+            right: 4rem;
+            bottom: 8rem;
+            width: 4.4rem;
+            height: 4.4rem;
+            border-radius: $radi;
+
+            color: $clr-white;
+            background-color: $clr-pri-light;
+            font-size: $font-size-700;
+
+            outline: none;
+            border: none;
+            cursor: pointer;
+
+            &:hover {
+                transition: all 200ms ease-in-out;
+                background-color: $clr-pri-dark;
+            }
+        }
+
+        #{$parent}__img {
+            height: 30rem;
+        }
     }
 
-    &__img {
-        height: 30rem;
+    &[data-type="link-with-image"] {
+        width: $card-sec-width;
+        height: $card-sec-height;
+
+        position: relative;
+        
+        background-color: $clr-white;
+        box-shadow: 0 4px 8px rgba(12, 36, 71, 0.2);
+        color: $clr-pri-dark;
+        
+        &:hover {
+            transition: all 200ms ease-in-out;
+            box-shadow: none;
+            background-color: $clr-dark;
+            color: $clr-white;
+            cursor: pointer;
+        }
+
+        img {
+            aspect-ratio: auto;
+            height: 15rem;
+        }
+
+        #{$parent}__content {
+            width: 100%;
+            margin-top: 1rem;
+        }
     }
 }
 
-
+.header-sec {
+    margin: $gap-pri;
+}
 
 .visually-hidden {
     display: none;
