@@ -1,0 +1,92 @@
+$clr-dark: #0C2447;
+$clr-white: #ffffff;
+$clr-pri-dark: #B31C23;
+$clr-pri-light: #FF5B62;
+
+$font-size-900: 6.4rem;
+$font-size-700: 3.2rem;
+$font-size-400: 1.6rem;
+
+$card-pri-width : 28.7rem;
+$card-pri-height : 40rem;
+
+$gap-pri: 3rem;
+$gap-sec: 1.9rem;
+
+
+$primary-font-family: "Lato", sans-serif;
+$secondary-font-family: "Lavishly Yours", cursive;
+
+@mixin fontSelection($font: $primary-font-family, $weight: 400, $fs: $font-size-400) {
+    //900, 700, 400, 
+    &-font-#{"" + $weight} {
+        font-family: $font;
+        font-weight: $weight;
+        font-style: normal;
+        font-size: $fs;
+    }
+}
+
+
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    width: min(100% - 4rem, 100rem);
+    margin-inline: auto;
+}
+
+img {
+    width: 100%;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.logo {
+    @include fontSelection($secondary-font-family, 400, $font-size-900);
+}
+
+.text {
+    @include fontSelection($primary-font-family, 400, $font-size-400);
+}
+
+.even-columns {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: $gap-pri;
+}
+
+.card {
+    width: $card-pri-width;
+    height: $card-pri-height;
+    position: relative;
+
+    &__cta {
+        position: absolute;
+        right: 4rem;
+        bottom: 9rem;
+    }
+
+    &__img {
+        height: 30rem;
+    }
+}
+
+
+
+.visually-hidden {
+    display: none;
+}
